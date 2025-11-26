@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Company Visitors Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <header>
+        <h1>Company Visitors Management System</h1>
+        <nav>
+            <button class="nav-btn active" data-target="dashboard">Dashboard</button>
+            <button class="nav-btn" data-target="department">Department</button>
+            <button class="nav-btn" data-target="visitors">Visitors</button>
+            <button class="nav-btn" data-target="search">Search</button>
+            <button class="nav-btn" data-target="reports">Reports</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. DASHBOARD -->
+        <section id="dashboard" class="page active">
+            <h2>Dashboard</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Visitors</h3>
+                    <p id="totalVisitors">0</p>
+                </div>
+                <div class="card">
+                    <h3>Today’s Visitors</h3>
+                    <p id="todayVisitors">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. DEPARTMENT -->
+        <section id="department" class="page">
+            <h2>Departments</h2>
+            <form id="deptForm">
+                <div class="form-group">
+                    <label for="deptName">Department Name</label>
+                    <input type="text" id="deptName" required placeholder="Enter department name" />
+                </div>
+                <button type="submit">Add Department</button>
+            </form>
+
+            <h3>Department List</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Department Name</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="deptTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 3. VISITORS -->
+        <section id="visitors" class="page">
+            <h2>Visitors</h2>
+            <!-- Add Visitor -->
+            <form id="visitorForm">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="visitorName">Visitor Name</label>
+                        <input type="text" id="visitorName" required placeholder="John Doe" />
+                    </div>
+                    <div class="form-group">
+                        <label for="visitorPhone">Phone Number</label>
+                        <input type="tel" id="visitorPhone" required placeholder="123-456-7890" />
+                    </div>
+                    <div class="form-group">
+                        <label for="visitorDept">Department</label>
+                        <select id="visitorDept" required>
+                            <option value="">Select Department</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="visitorReason">Reason for Visit</label>
+                        <input type="text" id="visitorReason" required placeholder="Meeting, Interview, etc." />
+                    </div>
+                </div>
+                <button type="submit">Add Visitor</button>
+            </form>
+
+            <!-- Manage Visitors -->
+            <h3>Visitor Records</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Department</th>
+                            <th>In Time</th>
+                            <th>Out Time</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="visitorTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4. SEARCH -->
+        <section id="search" class="page">
+            <h2>Search Visitor</h2>
+            <div class="form-group">
+                <input type="text" id="searchInput" placeholder="Search by name or phone number..." />
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Department</th>
+                            <th>In Time</th>
+                            <th>Out Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="searchTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. REPORTS -->
+        <section id="reports" class="page">
+            <h2>Visitors Report</h2>
+            <form id="reportForm">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="fromDate">From Date</label>
+                        <input type="date" id="fromDate" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="toDate">To Date</label>
+                        <input type="date" id="toDate" required />
+                    </div>
+                </div>
+                <button type="submit">Generate Report</button>
+            </form>
+
+            <h3>Report Results</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Department</th>
+                            <th>In Time</th>
+                            <th>Out Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <small>© Company Visitors Management System - AWS Lab 13.1</small>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 18
+    commands:
+      - echo Installing dependencies...
+      # No build dependencies for this static site, but good to have the phase.
+  build:
+    commands:
+      - echo Build started on `date`
+      - echo Copying files...
+      # In a real build, you might run 'npm run build' here.
+      # For this static site, we just verify files exist.
+      - ls -R
+  post_build:
+    commands:
+      - echo Build completed on `date`
+
+artifacts:
+  files:
+    - '**/*'
